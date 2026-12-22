@@ -3,9 +3,9 @@
 * **Increx**, **ifeq/ifne**, etc. are implemented by zhlch-redis-new-features.
 * Purpose: Let not the latest version springboot 3.0-4+ have the commonly used new features of the latest version Redis.
 * **Version Correspondence**
-  * Springboot:**3.0-3.5** can only use "zhlch-redis-new-features":"**V3.5**-1.0.0-SNAPSHOT".
-  * Springboot:**4.0** can only use "zhlch-redis-new-features":"**V4.0**-1.0.0-SNAPSHOT".
-  * Springboot:**4.1+** can only use "zhlch-redis-new-features":"**V4.1**-1.0.0-SNAPSHOT".
+  * Springboot:**3.0-3.5** can only use "zhlch-redis-new-features":"**V3.5**-1.0.0".
+  * Springboot:**4.0** can only use "zhlch-redis-new-features":"**V4.0**-1.0.0".
+  * Springboot:**4.1+** can only use "zhlch-redis-new-features":"**V4.1**-1.0.0".
 
 ---
 
@@ -39,21 +39,6 @@
     <netty.version>4.2.20.Final</netty.version>
 </properties>
 
-<repositories>
-    <!-- When pull snapshot, must enable snapshot. -->
-    <repository>
-        <!-- The id below and the mirror.id in "maven installation directory"\conf\settings.xml
-            must be the same. -->
-        <id>central-portal-snapshots</id>
-        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        <snapshots>
-            <enabled>true</enabled>
-            <!-- Always means pull from remote every time. -->
-            <!-- <updatePolicy>always</updatePolicy> -->
-        </snapshots>
-    </repository>
-</repositories>
-
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -74,9 +59,9 @@
     <dependency>
         <groupId>io.github.zhlch-framework</groupId>
         <artifactId>zhlch-redis-new-features</artifactId>
-        <version>V3.5-1.0.0-SNAPSHOT</version>  <!-- If springboot: 3.0-3.5 -->
-        <!-- <version>V4.0-1.0.0-SNAPSHOT</version>  If springboot: 4.0 -->
-        <!-- <version>V4.1-1.0.0-SNAPSHOT</version>  If springboot: 4.1+ -->
+        <version>V3.5-1.0.0</version>  <!-- If springboot: 3.0-3.5 -->
+        <!-- <version>V4.0-1.0.0</version>  If springboot: 4.0 -->
+        <!-- <version>V4.1-1.0.0</version>  If springboot: 4.1+ -->
     </dependency>
 </dependencies>
 ```
