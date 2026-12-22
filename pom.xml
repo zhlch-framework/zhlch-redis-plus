@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.9</version>  <!-- 4.0.9 -->
+        <relativePath/>
+    </parent>
+
+    <groupId>io.github.zhlch-framework</groupId>
+    <artifactId>zhlch-redis</artifactId>
+    <version>V4.0-1.0.0-SNAPSHOT</version>
+
+    <packaging>pom</packaging>
+    <description>Increx, ifeq/ifne, etc. are implemented by zhlch-redis-new-features. Purpose: Let not the latest
+        version springboot 3.0-4+ have the commonly used new features of the latest version Redis.
+        Increx, ifeq/ifne 等已被 zhlch-redis-new-features 实现。
+        目的：让非最新版本的 springboot 3.0-4+ 拥有 Redis 新版本常用命令</description>
+
+    <name>${project.artifactId}</name>
+    <url>https://github.com/zhlch-framework/zhlch-redis-plus</url>
+
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>zhlch</name>
+            <email>zhijiantiany@163.com</email>
+        </developer>
+    </developers>
+
+    <!-- <scm> -->
+    <!--     <connection/> -->
+    <!--     <developerConnection/> -->
+    <!--     <tag/> -->
+    <!--     <url/> -->
+    <!-- </scm> -->
+
+    <modules>
+        <module>spring-data-redis-plus-core</module>
+        <module>spring-data-redis-plus-V3.5</module>
+        <module>spring-data-redis-plus-V4.1</module>
+        <module>zhlch-cash-common-core</module>
+        <module>zhlch-cash-distribute</module>
+        <module>zhlch-cash-json</module>
+        <module>zhlch-test-cash</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+
+        <!-- <zhlch-redis-core.artifactId>zhlch-redis-core-V4.1</zhlch-redis-core.artifactId> -->
+        <zhlch-redis-core.artifactId>zhlch-redis-core-V3.5</zhlch-redis-core.artifactId>
+
+        <lettuce.version>7.8.0.RELEASE</lettuce.version>
+        <!-- netty4.1.x.Final 不能使用 lettuce7.x，最低可使用 netty4.2.0.Final -->
+        <netty.version>4.2.20.Final</netty.version>
+        <lombok.version>1.18.48</lombok.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.lettuce</groupId>
+                <artifactId>lettuce-core</artifactId>
+                <version>${lettuce.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-all</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <profiles>
+        <profile>
+            <id>pull-central-snapshot</id>
+            <repositories>
+                <!-- When pull snapshot, must enable snapshot. 拉取 snapshot 版本代码时，需开启 snapshot -->
+                <repository>
+                    <!-- The id below and the mirror.id in "maven installation directory"\conf\settings.xml
+                    must be the same. 同 maven 安装目录的 conf\settings.xml 中的 mirror.id -->
+                    <id>central-portal-snapshots</id>
+                    <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+                    <snapshots>
+                        <enabled>true</enabled>
+                        <!-- Always means pull from remote every time. always 指每次刷新时都从到远程仓库拉取代码 -->
+                        <!-- <updatePolicy>always</updatePolicy> -->
+                    </snapshots>
+                </repository>
+            </repositories>
+        </profile>
+        <profile>
+            <id>push-central</id>
+            <build>
+                <plugins>
+                    <!-- The 4 plugins below are used for publish to maven central repository.
+                    以下4个插件 source, Javadoc, gpg 和 central-publishing 用于发布到 maven 中央仓库 -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <!-- <version>3.4.0</version> -->
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <!-- If not execute the command, "mvn clean deploy", must comment out the plugin, Javadoc.
+                    当不使用 mvn clean deploy 命令时，必须注释掉 Javadoc 插件 -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <!-- <version>3.12.0</version> -->
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <doclint>none</doclint>  <!-- Ignore the error in docs. 忽略文档注释错误 -->
+                        </configuration>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.8</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <!-- Default: central. -->
+                            <!-- <publishingServerId>central</publishingServerId> -->
+                            <autoPublish>false</autoPublish>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

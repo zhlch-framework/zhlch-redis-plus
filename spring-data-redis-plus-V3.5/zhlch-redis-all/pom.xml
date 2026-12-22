@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.zhlch-framework</groupId>
+        <artifactId>spring-data-redis-plus-V3.5</artifactId>
+        <version>V4.0-1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>zhlch-redis-all</artifactId>
+    <description>Increx, ifeq/ifne, etc. are implemented by zhlch-redis-new-features. Purpose: Let not the latest
+        version springboot 3.0-4.0 have the commonly used new features of the latest version Redis.
+        Increx, ifeq/ifne 等已被 zhlch-redis-new-features 实现。
+        目的：让非最新版本的 springboot 3.0-4.0 拥有 Redis 新版本常用命令</description>
+
+    <name>${project.artifactId}</name>
+    <url>https://github.com/zhlch-framework/zhlch-redis-plus</url>
+
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>zhlch</name>
+            <email>zhijiantiany@163.com</email>
+        </developer>
+    </developers>
+
+    <properties>
+        <!-- Purpose: The same code, such as RedisService, of the module, zhlch-cash-distribute, in different versions.
+        目的：让模块 zhlch-cash-distribute 中的 RedisService 等代码在不同的 springboot 版本中不变 -->
+        <zhlch-redis-core.artifactId>zhlch-redis-core-V3.5</zhlch-redis-core.artifactId>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.zhlch-framework</groupId>
+            <artifactId>zhlch-cash-distribute</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.zhlch-framework</groupId>
+            <artifactId>zhlch-cash-json</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
