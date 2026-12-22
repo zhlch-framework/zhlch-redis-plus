@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.zhlch-framework</groupId>
+        <artifactId>spring-data-redis-plus-V4.1</artifactId>
+        <version>V4.1-1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>zhlch-redis-new-features</artifactId>
+    <description>Increx, ifeq/ifne, etc. are implemented by zhlch-redis-new-features. Purpose: Let not the latest
+        version springboot 4.1+ have the commonly used new features of the latest version Redis.
+        Increx, ifeq/ifne 等已被 zhlch-redis-new-features 实现。
+        目的：让非最新版本的 springboot 4.1+ 拥有 Redis 新版本常用命令</description>
+
+    <name>${project.artifactId}</name>
+    <url>https://github.com/zhlch-framework/zhlch-redis-plus</url>
+
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>zhlch</name>
+            <email>zhijiantiany@163.com</email>
+        </developer>
+    </developers>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.zhlch-framework</groupId>
+            <artifactId>zhlch-redis-all</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.zhlch-framework</groupId>
+            <artifactId>zhlch-test-cash</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
