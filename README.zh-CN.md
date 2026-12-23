@@ -4,9 +4,9 @@
   * 目的：让非最新版本的 springboot 3.0-4+ 拥有 Redis 新版本常用命令
 
 * **版本对应关系**
-  * "zhlch-redis-new-features":"**V3.5**-1.0.0-SNAPSHOT" 对应 springboot:**3.0-3.5**
-  * "zhlch-redis-new-features":"**V4.0**-1.0.0-SNAPSHOT" 对应 springboot:**4.0**
-  * "zhlch-redis-new-features":"**V4.1**-1.0.0-SNAPSHOT" 对应 springboot:**4.1+**
+  * "zhlch-redis-new-features":"**V3.5**-1.0.0" 对应 springboot:**3.0-3.5**
+  * "zhlch-redis-new-features":"**V4.0**-1.0.0" 对应 springboot:**4.0**
+  * "zhlch-redis-new-features":"**V4.1**-1.0.0" 对应 springboot:**4.1+**
 
 ---
 
@@ -40,20 +40,6 @@
     <netty.version>4.2.20.Final</netty.version>
 </properties>
 
-<repositories>
-    <!-- 拉取 snapshot 版本代码时，需开启 snapshot -->
-    <repository>
-        <!-- 同 maven 安装目录的 conf\settings.xml 中的 mirror.id -->
-        <id>central-portal-snapshots</id>
-        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        <snapshots>
-            <enabled>true</enabled>
-            <!-- always 指每次刷新时都从到远程仓库拉取代码 -->
-            <!-- <updatePolicy>always</updatePolicy> -->
-        </snapshots>
-    </repository>
-</repositories>
-
 <dependencyManagement>
     <dependencies>
         <dependency>
@@ -74,9 +60,9 @@
     <dependency>
         <groupId>io.github.zhlch-framework</groupId>
         <artifactId>zhlch-redis-new-features</artifactId>
-        <!-- <version>V3.5-1.0.0-SNAPSHOT</version>  对应 springboot: 3.0-3.5 -->
-        <!-- <version>V4.0-1.0.0-SNAPSHOT</version>  对应 springboot: 4.0 -->
-        <version>V4.1-1.0.0-SNAPSHOT</version>  <!-- 对应 springboot: 4.1+ -->
+        <!-- <version>V3.5-1.0.0</version>  对应 springboot: 3.0-3.5 -->
+        <!-- <version>V4.0-1.0.0</version>  对应 springboot: 4.0 -->
+        <version>V4.1-1.0.0</version>  <!-- 对应 springboot: 4.1+ -->
     </dependency>
 </dependencies>
 ```
