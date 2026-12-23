@@ -80,12 +80,12 @@
 })
 public class RedisTestApplication
 {
-	public static void main(String[] args)
-	{
+    public static void main(String[] args)
+    {
         ZhlchCashTestController.valkeyVersion = "9.2";  // 仅用于测试，必须在 SpringApplication.run() 之前
-		// TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
+        // TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
         SpringApplication.run(RedisTestApplication.class, args);
-	}
+    }
 }
 ```
 
@@ -268,20 +268,20 @@ public class RedisJsonSerializerConfig
 ```java
 @SpringBootApplication
 @ComponentScan(basePackageClasses = {ZhlchCashConfig.class, RedisJsonSerializerConfig.class,
-    	ZhlchCashTestController.class  // 仅测试的 controller 类
+        ZhlchCashTestController.class  // 仅测试的 controller 类
 })
 public class RedisTestApplication
 {
-	public static void main(String[] args)
-	{
+    public static void main(String[] args)
+    {
         // 以下三行仅测试，且必须在 SpringApplication.run() 之前
         ZhlchCashTestController.valkeyVersion = "9.2";
         ZhlchCashTestController.testValue = new TestPerson(1L, "test 一");
         ZhlchCashTestController.testValue2 = new TestPerson(2L, "test 二");
 
-		// TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
+        // TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
         SpringApplication.run(RedisTestApplication.class, args);
-	}
+    }
 }
 ```
 

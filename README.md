@@ -74,16 +74,16 @@
 ```java
 @SpringBootApplication
 @ComponentScan(basePackages = {<Replace with your package(s) of Application class file like "com.zhlch">}, basePackageClasses = {ZhlchCashConfig.class,
-    	ZhlchCashTestController.class  // Test only
+        ZhlchCashTestController.class  // Test only
 })
 public class RedisTestApplication
 {
-	public static void main(String[] args)
-	{
+    public static void main(String[] args)
+    {
         ZhlchCashTestController.valkeyVersion = "9.2";  // Test only. Must be placed before SpringApplication.run()
-		// TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
+        // TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
         SpringApplication.run(RedisTestApplication.class, args);
-	}
+    }
 }
 ```
 
@@ -268,20 +268,20 @@ public class RedisJsonSerializerConfig
 ```java
 @SpringBootApplication
 @ComponentScan(basePackageClasses = {ZhlchCashConfig.class, RedisJsonSerializerConfig.class,
-    	ZhlchCashTestController.class  // Test only
+        ZhlchCashTestController.class  // Test only
 })
 public class RedisTestApplication
 {
-	public static void main(String[] args)
-	{
+    public static void main(String[] args)
+    {
         // The 3 lines of code below is test only. Must be placed before SpringApplication.run()
         ZhlchCashTestController.valkeyVersion = "9.2";
         ZhlchCashTestController.testValue = new TestPerson(1L, "test1");
         ZhlchCashTestController.testValue2 = new TestPerson(2L, "test2");
 
-		// TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
+        // TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
         SpringApplication.run(RedisTestApplication.class, args);
-	}
+    }
 }
 ```
 
