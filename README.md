@@ -73,8 +73,9 @@
 
 ```java
 @SpringBootApplication
-@ComponentScan(basePackages = {<Replace with your package(s) of Application class file like "com.zhlch">}, basePackageClasses = {ZhlchCashConfig.class,
-        ZhlchCashTestController.class  // Test only
+@ComponentScan(basePackages = {<Replace with your package(s) of Application class file like "com.zhlch">},
+        basePackageClasses = {ZhlchCashConfig.class,
+                ZhlchCashTestController.class  // Test only
 })
 public class RedisTestApplication
 {
