@@ -1,4 +1,4 @@
-## zhlch-redis-new-features
+## zhlch-redis-new-features [简体中文](https://github.com/zhlch-framework/zhlch-redis-plus/blob/main/README.zh-CN.md)
 
 * **Increx**, **ifeq/ifne**, etc. are implemented by zhlch-redis-new-features.
 * Purpose: Let not the latest version springboot 3.0-4+ have the commonly used new features of the latest version Redis.

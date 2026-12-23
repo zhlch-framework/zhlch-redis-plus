@@ -3,9 +3,10 @@ package org.springframework.data.redis.connection.lettuce;
 import io.lettuce.core.api.async.RedisKeyAsyncCommands;
 import lombok.NonNull;
 import org.springframework.data.redis.core.V4_0.CompareCondition;
-import org.springframework.data.redis.core.V4_0.CompareCondition.ComparisonOperator;
 
 import java.util.function.Function;
+
+import static org.springframework.data.redis.core.V4_0.CompareCondition.ComparisonOperator.EQUALS;
 
 /**
  * <pre> The reason of putting this class in this directory is that
@@ -50,10 +51,10 @@ public interface ZhlchRedisKeyCommandsV4_0 extends ZhlchRedisKeyCommandsV4_1
     {
         return switch (condition.getComparison())
         {
-            case DIGEST -> condition.getOperator() == ComparisonOperator.EQUALS
+            case DIGEST -> condition.getOperator() == EQUALS
                     ? io.lettuce.core.CompareCondition.digestEq(condition.getValue().toString())
                     : io.lettuce.core.CompareCondition.digestNe(condition.getValue().toString());
-            case VALUE -> condition.getOperator() == ComparisonOperator.EQUALS
+            case VALUE -> condition.getOperator() == EQUALS
                     ? io.lettuce.core.CompareCondition.valueEq(valueConverter.apply(condition.getValue().asBytes()))
                     : io.lettuce.core.CompareCondition.valueNe(valueConverter.apply(condition.getValue().asBytes()));
         };

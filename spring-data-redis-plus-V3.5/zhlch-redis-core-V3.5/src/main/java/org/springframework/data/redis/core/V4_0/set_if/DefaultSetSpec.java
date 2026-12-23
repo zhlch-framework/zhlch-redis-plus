@@ -9,6 +9,10 @@ import org.springframework.util.Assert;
 import java.time.Duration;
 import java.util.function.Function;
 
+import static org.springframework.data.redis.core.V4_0.CompareCondition.ComparisonFunction.DIGEST;
+import static org.springframework.data.redis.core.V4_0.CompareCondition.ComparisonFunction.VALUE;
+import static org.springframework.data.redis.core.V4_0.set_if.SetCondition.KeyCondition.*;
+
 /**
  * Builder for set operations. (from spring-boot-redis 4.1)
  * @date 2026/12/3
@@ -27,7 +31,7 @@ public class DefaultSetSpec<K, V> implements SetSpec<K, V>, SetSpec.ComparisonSp
     @Override
     public SetSpec<K, V> always()
     {
-        this.keyCondition = SetCondition.KeyCondition.UPSERT;
+        this.keyCondition = UPSERT;
         this.comparison = null;
         return this;
     }
@@ -35,7 +39,7 @@ public class DefaultSetSpec<K, V> implements SetSpec<K, V>, SetSpec.ComparisonSp
     @Override
     public SetSpec<K, V> ifAbsent()
     {
-        this.keyCondition = SetCondition.KeyCondition.IF_ABSENT;
+        this.keyCondition = IF_ABSENT;
         this.comparison = null;
         return this;
     }
@@ -43,7 +47,7 @@ public class DefaultSetSpec<K, V> implements SetSpec<K, V>, SetSpec.ComparisonSp
     @Override
     public SetSpec<K, V> ifPresent()
     {
-        this.keyCondition = SetCondition.KeyCondition.IF_PRESENT;
+        this.keyCondition = IF_PRESENT;
         this.comparison = null;
         return this;
     }
@@ -89,7 +93,7 @@ public class DefaultSetSpec<K, V> implements SetSpec<K, V>, SetSpec.ComparisonSp
     public SetSpec<K, V> value(V value)
     {
         this.keyCondition = null;
-        this.comparison = CompareCondition.ComparisonFunction.VALUE;
+        this.comparison = VALUE;
         this.value = value;
         this.digest = null;
         return this;
@@ -99,7 +103,7 @@ public class DefaultSetSpec<K, V> implements SetSpec<K, V>, SetSpec.ComparisonSp
     public SetSpec<K, V> digest(String hex16)
     {
         this.keyCondition = null;
-        this.comparison = CompareCondition.ComparisonFunction.DIGEST;
+        this.comparison = DIGEST;
         this.value = null;
         this.digest = hex16;
         return this;

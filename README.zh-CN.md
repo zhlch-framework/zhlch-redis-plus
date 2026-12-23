@@ -1,4 +1,4 @@
-## zhlch-redis-new-features
+## zhlch-redis-new-features [English](https://github.com/zhlch-framework/zhlch-redis-plus#zhlch-redis-new-features-简体中文)
 
 * **Increx**, **ifeq/ifne** 等已被 zhlch-redis-new-features 实现
   * 目的：让非最新版本的 springboot 3.0-4+ 拥有 Redis 新版本常用命令
