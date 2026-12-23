@@ -161,11 +161,12 @@
                         <artifactId>central-publishing-maven-plugin</artifactId>
                         <version>0.12.0</version>
                         <extensions>true</extensions>
-                        <!-- <configuration> -->
-                        <!--     &lt;!&ndash; Default: central. &ndash;&gt; -->
-                        <!--     &lt;!&ndash; <publishingServerId>central</publishingServerId> &ndash;&gt; -->
-                        <!--     <autoPublish>false</autoPublish> -->
-                        <!-- </configuration> -->
+                        <configuration>
+                            <!-- Default: central. -->
+                            <!-- <publishingServerId>central</publishingServerId> -->
+                            <!-- Default: false (Release). Snapshot: true and cannot be overridden. -->
+                            <autoPublish>true</autoPublish>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>
